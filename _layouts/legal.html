@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{%- comment -%}
+  規約・ポリシー・特商法のページ用。_config.yml の developer_name（販売者の氏名）が空欄の間は、
+  名前の欠けた文書を公開しないよう、本文を出さずに「準備中」とだけ表示する。
+{%- endcomment -%}
+{%- assign developer = site.developer_name | strip -%}
+{%- if developer == "" -%}
+<h1>{{ page.title }}</h1>
+<p>このページは準備中です。</p>
+{%- else -%}
+{{ content }}
+{%- endif -%}

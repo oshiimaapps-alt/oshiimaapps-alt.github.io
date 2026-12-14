@@ -1,0 +1,15 @@
+# GitHub Pages（Jekyll）の設定。アプリ名・連絡先などはここ1か所で変える。
+# 公開のしかたは README.md を参照。
+title: 推しイマ！
+lang: ja
+# --- ページの中で {{ site.xxx }} として使う値（決まったら書き換える） ---
+app_name: 推しイマ！
+# 販売者の氏名。決まるまで空欄。空欄の間は、規約・ポリシー・特商法のページは本文を出さず「準備中」になり（_layouts/legal.html）、
+# アプリの release のビルドも失敗する（app/build.gradle.kts の checkLegalLinks）
+developer_name: ""
+contact_email: "oshiima.apps@gmail.com"
+min_android: "Android 8.0 以上"
+policy_established: "2027年◯月◯日"
+# Markdown 以外で公開しないもの
+exclude:
+  - README.md
