@@ -1,0 +1,137 @@
+/* 公開サイトの見た目。色はアプリのテーマ（ui/theme/Color.kt）に合わせる */
+:root {
+  --primary: #6650a4;      /* Purple40 */
+  --accent: #7d5260;       /* Pink40 */
+  --bg: #fffbfe;
+  --surface: #f6f0fa;
+  --text: #1c1b1f;
+  --muted: #625b71;        /* PurpleGrey40 */
+  --line: #e4dcef;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #d0bcff;    /* Purple80 */
+    --accent: #efb8c8;     /* Pink80 */
+    --bg: #1c1b1f;
+    --surface: #2a2633;
+    --text: #e6e1e5;
+    --muted: #ccc2dc;      /* PurpleGrey80 */
+    --line: #3d3649;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif;
+  line-height: 1.8;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+a { color: var(--primary); }
+
+/* 上のバー（トップ以外） */
+.bar {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 20px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.brand img { border-radius: 8px; }
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+/* トップ */
+.home { text-align: center; padding-top: 64px; }
+.hero-icon {
+  width: 128px;
+  height: 128px;
+  border-radius: 28px;
+  box-shadow: 0 6px 24px rgba(102, 80, 164, 0.25);
+}
+.home h1 {
+  margin: 20px 0 8px;
+  font-size: 2rem;
+  color: var(--primary);
+}
+.lead { margin: 0 auto; max-width: 30em; }
+.links {
+  list-style: none;
+  padding: 0;
+  margin: 40px auto 0;
+  max-width: 360px;
+  display: grid;
+  gap: 10px;
+}
+.links a {
+  display: block;
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  text-decoration: none;
+  font-weight: 600;
+}
+.links a:hover { background: var(--line); }
+
+/* 規約などの文書 */
+.doc h1 {
+  font-size: 1.6rem;
+  line-height: 1.4;
+  color: var(--primary);
+  margin: 0 0 24px;
+}
+.doc h2 {
+  font-size: 1.15rem;
+  margin: 36px 0 12px;
+  padding-left: 10px;
+  border-left: 4px solid var(--accent);
+}
+.doc h3 { font-size: 1rem; margin: 24px 0 8px; }
+.doc ul, .doc ol { padding-left: 1.4em; }
+.doc table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+}
+.doc th, .doc td {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.doc th { background: var(--surface); white-space: nowrap; }
+
+/* 下のリンク */
+.foot {
+  border-top: 1px solid var(--line);
+  padding: 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+}
+.foot p { margin: 8px 0 0; }

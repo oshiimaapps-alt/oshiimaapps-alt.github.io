@@ -4,12 +4,14 @@ title: ホーム
 permalink: /
 ---
 
-# {{ site.app_name }}
+<img class="hero-icon" src="{{ '/assets/icon-512.png' | relative_url }}" alt="{{ site.app_name }} のアイコン" width="128" height="128">
 
-推しの告知を「共有」するだけで、ライブ・配信・チケットの締切・出費を1つにまとめる Android アプリです。
+<h1>{{ site.app_name }}</h1>
 
-- [プライバシーポリシー]({{ "/privacy/" | relative_url }})
-- [利用規約]({{ "/terms/" | relative_url }})
-- [特定商取引法に基づく表記]({{ "/tokushoho/" | relative_url }})
+<p class="lead">推しの告知を「共有」するだけで、ライブ・配信・チケットの締切・出費を1つにまとめる Android アプリです。</p>
 
-お問い合わせ：{{ site.contact_email }}
+<ul class="links">
+  <li><a href="{{ '/privacy/' | relative_url }}">プライバシーポリシー</a></li>
+  <li><a href="{{ '/terms/' | relative_url }}">利用規約</a></li>
+  <li><a href="{{ '/tokushoho/' | relative_url }}">特定商取引法に基づく表記</a></li>
+</ul>

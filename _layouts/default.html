@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+{%- comment -%}
+  全ページ共通の枠。GitHub Pages の既定のテーマ（サイト名を見出しとして自動で出す）を使わず、ここで見た目を決める。
+  色はアプリのテーマ（ui/theme/Color.kt の Purple40 / Pink40、ダークは Purple80 / Pink80）に合わせる。
+  トップ（/）はページ本文で大きくアイコンとアプリ名を出すので、上のバーにはアプリ名を出さない（見出しの重複を避ける）。
+{%- endcomment -%}
+{%- assign is_home = false -%}
+{%- if page.url == "/" -%}{%- assign is_home = true -%}{%- endif -%}
+<html lang="{{ site.lang | default: 'ja' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if is_home %}{{ site.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}</title>
+  <link rel="icon" type="image/png" href="{{ '/assets/icon-512.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/icon-512.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+</head>
+<body>
+  {%- unless is_home %}
+  <header class="bar">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/icon-512.png' | relative_url }}" alt="" width="32" height="32">
+      <span>{{ site.app_name }}</span>
+    </a>
+  </header>
+  {%- endunless %}
+  <main class="{% if is_home %}home{% else %}doc{% endif %}">
+{{ content }}
+  </main>
+  <footer class="foot">
+    {%- unless is_home %}
+    <nav>
+      <a href="{{ '/privacy/' | relative_url }}">プライバシーポリシー</a>
+      <a href="{{ '/terms/' | relative_url }}">利用規約</a>
+      <a href="{{ '/tokushoho/' | relative_url }}">特定商取引法に基づく表記</a>
+    </nav>
+    {%- endunless %}
+    <p>お問い合わせ：<a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
+  </footer>
+</body>
+</html>
